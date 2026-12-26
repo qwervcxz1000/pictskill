@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>ぴくとすきる β｜FF14 ピクトマンサー スキル回し比較</title>
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="style.css" />
+  <header>
+    <nav>
+      <img src="../favicon.ico" alt="" width="26" height="26" />
+      <h1>ぴくとすきる <small>β</small></h1>
+      <a href="../">従来版</a><a href="/">Weld Labo</a>
+    </nav>
+  </header>
+  <main>
+    <div class="bar">
+      <strong>ピクトマンサー Lv.100</strong
+      ><span id="notice" role="status"></span><button id="save">保存</button
+      ><button id="restore">復元</button
+      ><button id="share">共有URLをコピー</button>
+    </div>
+    <input id="url" readonly hidden aria-label="共有URL" />
+    <div id="cards"></div>
+    <div class="bar"><b id="diff"></b><button id="copy"></button></div>
+    <details id="settings">
+      <summary id="caption"></summary>
+      <div id="stats"></div>
+      <div id="buffs"></div>
+      <p>
+        各バフの開始秒を指定します。薬は30秒、ほかは20秒。薬のINT加算量は上の欄に実際の上昇値を入力してください。
+      </p>
+    </details>
+    <div class="layout">
+      <section>
+        <h2>スキルを追加</h2>
+        <div id="palette"></div>
+        <div class="bar">
+          <button id="combo">RGB × 2 → CYMK</button
+          ><button id="hammer">ハンマー3連</button>
+        </div>
+      </section>
+      <section>
+        <div class="bar">
+          <h2 id="title"></h2>
+          <button id="undo">元に戻す</button><button id="clear">全消去</button>
+        </div>
+        <div id="strip"></div>
+        <p>
+          ドラッグで並べ替え、右クリックで削除。技名を押すと計算の内訳を表示します。
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>開始秒</th>
+                <th>スキル / バフ</th>
+                <th>威力</th>
+                <th>期待値</th>
+                <th>編集</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <details>
+      <summary>計算の前提・使い方</summary>
+      <p>
+        A・Bを選んで編集します。保存は両方まとめてこのブラウザに1件。共有URLは両方の設定を含み、開いても保存済みの内容は変わりません。
+      </p>
+      <p>
+        Lv.100の魔法ダメージの概算です。INTはPTボーナス・薬適用前。ハンマーは確定クリティカル＆ダイレクトヒットとして、発動率バフの威力換算も含めます。合計威力は敵数と範囲減衰を反映したバフ前の値です。期待値は乱数中心で計算し、合計は丸める前に加算します。
+      </p>
+      <p>
+        先頭を0秒とし、最後のGCD終了または硬直終了まででDPSを計算します。無詠唱技の硬直は仮に0.6秒。バフは詠唱完了時点で判定し、イマジンスカイは20秒間＋5%、陣内で30秒以内の色魔法・スタープリズム5回を25%短縮します。レインボードリップの即時／詠唱は手動選択です。
+      </p>
+      <p>
+        ゲージ、発動条件、リキャスト違反、通信遅延、着弾差、敵の防御補正は判定しません。実戦で使える順序かは別途確認してください。戦闘中のピクトを想定しています。
+      </p>
+      <a href="https://jp.finalfantasyxiv.com/jobguide/pictomancer/"
+        >公式ジョブガイド</a
+      >
+      ・ <a href="https://xivgear.app/">XIVGear</a> ・
+      <a href="https://ranger0.com/contact">お問い合わせ</a>
+    </details>
+  </main>
+  <script src="data.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</html>
