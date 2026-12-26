@@ -2,7 +2,7 @@ const $ = (id) => document.getElementById(id);
 const fmt = (x) => Math.round(x).toLocaleString("ja-JP");
 const letter = (i) => "AB"[i];
 const icon = (i) =>
-  '<img draggable="false" alt="" src="../img/' + skills[i][1] + '">';
+  '<img draggable="false" alt="" src="' + (location.pathname.includes("/beta/") ? "../" : "") + 'img/' + skills[i][1] + '">';
 const blank = () => ({
   stats: [...defaults],
   seq: [],
